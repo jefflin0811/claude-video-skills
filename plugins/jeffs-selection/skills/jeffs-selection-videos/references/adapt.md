@@ -35,7 +35,21 @@
 - `python3 soup/magv4.py sheet 0.3,5,12,20,26.5,30.5`（時間點自訂）→ soup/mag4_sheet.jpg
 - `python3 soup/magv4.py render`（檔名在第 136 行）
 
-## 姐夫探店｜風格 B 職人紀錄（入口：goose/bfinal.py）
+## 姐夫探店｜v9 版型（入口：templates/tanten9/，2026-12-06 起用這套）
+
+不需要 setup.sh：tanten9 直接讀系統的 Noto CJK 字型（/usr/share/fonts/opentype/noto），logo 在 assets/logo.jpg，三巴掌片尾在 clap/tplF_v.mp4。
+
+1. 複製 examples/ 裡最接近的一支（chusto9.py 菜多、ramen9.py 一碗為主、coffee9.py 店景為主）到 tanten9/ 旁邊，改檔頭的素材路徑。
+2. 設定背景音樂：`export TANTEN_BGM=<通用_lose-it 的路徑>`。
+3. segs：每段一個 dict。
+   - src：VidSrcF(檔案, 起點秒, 0, (推近起, 推近迄), speed=倍速, fy=取景位置) 或 ImgSrc(照片, 0, 推近)；拍數 beats 決定長度（一拍 0.6502 秒）。
+   - fx：開頭用 fx_hook9（第一格就有字），第二個鉤子鏡頭用 fx_hook9_hold；一般段落用 blk(金色小字, 大標, 字幕, 大標字級, 大標 y)；店家用 fx_marquee9；招牌時刻用 fx_signature9 並加 hardin=True；最後一段用 fx_closing9。
+   - path、ss：給音訊用（目前不放現場原音，可照填）。
+4. info：店名、金色副標、rows 每列（標籤, [一行或多行內容]）；行距 lh、列距 rg 可調。
+5. `python3 腳本 snap` → 原始影片＋每個 snap 時間點的抽幀，再由 finish() 接三巴掌片尾和聲音，輸出到腳本最後一行的檔名。
+6. 抽幀逐段檢查：字不能遮主體；字最小約 48 像素；縮成手機大小再看一次。
+
+## 姐夫探店｜舊版黑邊（入口：goose/bfinal.py，已停用，只留參考）
 
 繼承順序：bfinal（BFinal）→ craft（Cinema → Craft）→ sty（SV）；craft 也會載入 soup/magv4 的文字工具。
 
