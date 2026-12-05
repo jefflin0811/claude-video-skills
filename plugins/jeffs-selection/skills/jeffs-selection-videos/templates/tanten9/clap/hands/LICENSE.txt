@@ -1,0 +1,2 @@
+拍手圖示：Microsoft Fluent Emoji「Clapping Hands」（MIT 授權，可商用）
+來源：https://github.com/microsoft/fluentui-emoji（經 npm 套件 @iconify-json/fluent-emoji 取得），拆成後手、前手、放射線三層。

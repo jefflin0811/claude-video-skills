@@ -129,7 +129,7 @@ class VidSrcF(T.VidSrc):
         return zoomed_f(s.last, s.zoom, u / s.dur, s.fy)
 
 # ---------- 片尾：資訊頁後接三巴掌評分片尾（畫面＋拍手聲） ----------
-CLAP_V = os.path.join(T.HERE, "clap", "tplF_v.mp4"); CLAP_D = 3.0; CLAP_HITS = [0.55, 0.90, 1.25]
+CLAP_V = os.path.join(T.HERE, "clap", "tplA2_v.mp4"); CLAP_D = 3.4; CLAP_HITS = [0.55, 0.90, 1.25]
 def finish(raw, MAIN, out, sig_t0=None, info_dur=3.6):
     cut = MAIN + info_dur; TOTAL = cut + CLAP_D
     ev = [(cut + h - 0.005 * k, "clap", 0.45) for h in CLAP_HITS for k in range(3)]
